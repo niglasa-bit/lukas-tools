@@ -63,6 +63,8 @@ const PAGES = [
   { path: "blog/store-brand-vs-name-brand/", kind: "article", published: "2026-11-13", priority: "0.8" },
   { path: "blog/money-rules-by-decade/", kind: "article", published: "2026-11-15", priority: "0.8" },
   { path: "blog/stock-market-crash-recovery-history/", kind: "article", published: "2026-11-21", priority: "0.8" },
+  { path: "blog/money-psychology-traps-behavioral-economics/", kind: "article", published: "2026-11-21", priority: "0.8" },
+  { path: "blog/cash-flow-money-map-4-job-rule/", kind: "article", published: "2026-11-21", priority: "0.8" },
   { path: "about/", kind: "page", priority: "0.5" },
   { path: "legal/", kind: "page", priority: "0.2" },
   { path: "links/", kind: "page", priority: "0.5" },
