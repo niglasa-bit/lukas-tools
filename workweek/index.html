@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workweek Planner for Freelancers · The Systemized Life</title>
+<meta name="description" content="Plan weekly capacity for client projects. Set aside time for recurring tasks, see remaining hours and adjust your workweek.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Systemized Life">
+<meta property="og:title" content="Workweek Planner for Freelancers · The Systemized Life">
+<meta property="og:description" content="Plan weekly capacity for client projects. Set aside time for recurring tasks, see remaining hours and adjust your workweek.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#186A5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23162B40'/%3E%3Crect x='14' y='16' width='36' height='34' rx='6' fill='none' stroke='%235CC8B8' stroke-width='4'/%3E%3Cpath d='M14 26h36M24 12v8M40 12v8M22 35h10M22 42h20' stroke='%235CC8B8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F4F8F7; --surface:#FFFFFF; --surface2:#EAF2F0; --line:#CBE0DB;
+  --ink:#162B40; --ink2:#355166; --muted:#4A6675;
+  --accent:#186A5F; --accent-ink:#FFFFFF; --accent-soft:#DFF2EE;
+  --core:#186A5F; --core-bg:#DFF2EE; --core-ink:#114E46;
+  --growth:#2D5F9A; --growth-bg:#E2ECF8; --growth-ink:#1D426E;
+  --admin:#9A6316; --admin-bg:#F9EEDB; --admin-ink:#6B430B;
+  --buffer:#607587; --buffer-bg:#E7EEF3; --buffer-ink:#364958;
+  --open:#C4E3DC; --open-line:#84B9AE;
+  --bad:#B83227; --bad-bg:#FDECEB; --bad-ink:#8F221A;
+  --warn:#9A6316; --warn-bg:#F9EEDB; --warn-ink:#6B430B;
+  --radius:16px; --shadow:0 1px 2px rgba(22,43,64,.06),0 8px 24px -10px rgba(22,43,64,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1F26; --surface:#142C35; --surface2:#1B3944; --line:#294E5C;
+    --ink:#EEF7F5; --ink2:#BDD4D8; --muted:#93B4BC;
+    --accent:#5CC8B8; --accent-ink:#0B2026; --accent-soft:#194348;
+    --core:#5CC8B8; --core-bg:#174247; --core-ink:#A8ECE1;
+    --growth:#7DB2F0; --growth-bg:#1B3654; --growth-ink:#BBD8FB;
+    --admin:#E6B465; --admin-bg:#3F321A; --admin-ink:#F6D9A4;
+    --buffer:#9BB2C4; --buffer-bg:#243A47; --buffer-ink:#C9DAE6;
+    --open:#244B53; --open-line:#447982;
+    --bad:#F28B82; --bad-bg:#3D1F22; --bad-ink:#FBC4BF;
+    --warn:#E6B465; --warn-bg:#3F321A; --warn-ink:#F6D9A4;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1F26; --surface:#142C35; --surface2:#1B3944; --line:#294E5C;
+  --ink:#EEF7F5; --ink2:#BDD4D8; --muted:#93B4BC;
+  --accent:#5CC8B8; --accent-ink:#0B2026; --accent-soft:#194348;
+  --core:#5CC8B8; --core-bg:#174247; --core-ink:#A8ECE1;
+  --growth:#7DB2F0; --growth-bg:#1B3654; --growth-ink:#BBD8FB;
+  --admin:#E6B465; --admin-bg:#3F321A; --admin-ink:#F6D9A4;
+  --buffer:#9BB2C4; --buffer-bg:#243A47; --buffer-ink:#C9DAE6;
+  --open:#244B53; --open-line:#447982;
+  --bad:#F28B82; --bad-bg:#3D1F22; --bad-ink:#FBC4BF;
+  --warn:#E6B465; --warn-bg:#3F321A; --warn-ink:#F6D9A4;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-weight:600;text-decoration:none;z-index:30}
+.skip:focus{left:12px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 48px}
+header.site-head{padding:20px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{min-width:0}
+.brand .eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;display:block}
+.brand h1{margin:2px 0 0;font-size:clamp(24px,4.5vw,32px);line-height:1.15;letter-spacing:-.02em}
+.brand p{margin:4px 0 0;font-size:14.5px;color:var(--ink2);max-width:46ch}
+.head-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav-pill{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600}
+.nav-pill:hover{border-color:var(--accent);color:var(--accent)}
+
+.presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+.presets span{font-size:13px;font-weight:600;color:var(--muted);margin-right:2px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:860px){
+  .layout{grid-template-columns:minmax(0,1.25fr) minmax(300px,.85fr);gap:20px}
+  .sticky-col{position:sticky;top:16px}
+}
+.col{display:grid;gap:16px;min-width:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
+h2{font-size:18px;line-height:1.25;margin:0 0 12px;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h3{font-size:15px;line-height:1.3;margin:0 0 8px}
+.section-meta{font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.ink2{color:var(--ink2)}
+.small{font-size:13.5px}
+
+/* Hero capacity card */
+.hero{padding:20px 18px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+.status-badge.ok{background:var(--core-bg);color:var(--core-ink)}
+.status-badge.tight{background:var(--warn-bg);color:var(--warn-ink)}
+.status-badge.over{background:var(--bad-bg);color:var(--bad-ink)}
+.big{font-size:clamp(36px,9vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.06;font-variant-numeric:tabular-nums;margin:8px 0 4px}
+.big.over{color:var(--bad)}
+.big small{font-size:18px;font-weight:700;color:var(--ink2);letter-spacing:0}
+.hero-sub{margin:0;font-size:14.5px;color:var(--ink2)}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:var(--surface2);border-radius:12px;padding:10px 10px}
+.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.15}
+.stat span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+@media (max-width:400px){
+  .stat{padding:8px}
+  .stat b{font-size:16.5px}
+}
+
+/* Stacked capacity bar */
+.stack-wrap{margin-top:16px}
+.stack-head{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2);margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.stack-bar{display:flex;height:18px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+.stack-bar.over{border-color:var(--bad)}
+.seg{height:100%;transition:width .2s ease;min-width:0}
+.seg.core{background:var(--core)}
+.seg.growth{background:var(--growth)}
+.seg.admin{background:var(--admin)}
+.seg.buffer{background:var(--buffer)}
+.seg.open{background:repeating-linear-gradient(-45deg,var(--open),var(--open) 6px,var(--surface) 6px,var(--surface) 12px)}
+.seg.over{background:var(--bad)}
+
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:12px;font-size:13px}
+@media (max-width:380px){.legend{grid-template-columns:1fr}}
+.leg-item{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.leg-label{display:flex;align-items:center;gap:7px;color:var(--ink2);min-width:0}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.dot.core{background:var(--core)}
+.dot.growth{background:var(--growth)}
+.dot.admin{background:var(--admin)}
+.dot.buffer{background:var(--buffer)}
+.dot.open{background:var(--open);border:1px solid var(--open-line)}
+.dot.over{background:var(--bad)}
+.leg-val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Controls & Inputs */
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:12px;padding:10px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{opacity:.93}
+.btn.ghost{background:transparent}
+.btn.icon-btn{min-width:44px;padding:8px 10px}
+.btn.danger{color:var(--bad-ink);border-color:transparent;background:transparent}
+.btn.danger:hover{background:var(--bad-bg);border-color:var(--bad)}
+
+input[type=number],input[type=text],select{font:inherit;color:var(--ink);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px;cursor:pointer}
+.field{margin-top:14px}
+.field:first-child{margin-top:0}
+.field .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.field label{font-size:14px;font-weight:600;color:var(--ink2);display:block}
+.field output{font-weight:700;font-variant-numeric:tabular-nums;font-size:14.5px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* Day selector */
+.day-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}
+.day-btn{appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--ink2);border-radius:12px;padding:8px 2px;min-height:52px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.day-btn small{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.day-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.day-btn[aria-pressed="true"] small{color:var(--accent-ink);opacity:.92}
+
+details.custom-days{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.custom-days summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent);min-height:36px;display:flex;align-items:center}
+.custom-day-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-top:10px}
+.custom-day-inputs label{font-size:12.5px;font-weight:600;color:var(--ink2);display:block;margin-bottom:4px}
+.custom-day-inputs input{padding:8px 10px;min-height:44px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* Recurring task list */
+.task-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.task-row{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);display:grid;gap:10px}
+.task-row.paused{opacity:.62;background:var(--surface2)}
+.task-main{display:flex;align-items:center;gap:10px;min-width:0}
+.task-check{width:22px;height:22px;accent-color:var(--accent);cursor:pointer;flex:none;margin:0}
+.task-title-wrap{flex:1;min-width:0}
+.task-name{font-weight:600;font-size:15px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:6px 8px;min-height:40px;color:var(--ink)}
+.task-name:hover{border-color:var(--line)}
+.task-name:focus{background:var(--surface2);border-color:var(--accent)}
+.task-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.task-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:0}
+.cat-select{width:auto;min-width:118px;padding:6px 10px;min-height:40px;font-size:13.5px;font-weight:600;border-radius:10px}
+.cat-select.core{background:var(--core-bg);color:var(--core-ink);border-color:transparent}
+.cat-select.growth{background:var(--growth-bg);color:var(--growth-ink);border-color:transparent}
+.cat-select.admin{background:var(--admin-bg);color:var(--admin-ink);border-color:transparent}
+.unit-select{width:auto;min-width:104px;padding:6px 10px;min-height:40px;font-size:13px;border-radius:10px}
+.stepper{display:inline-flex;align-items:center;gap:4px}
+.stepper button{min-width:40px;min-height:40px;padding:0;border-radius:10px;font-size:18px;line-height:1}
+.stepper input{width:68px;min-height:40px;padding:6px 6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;border-radius:10px}
+.task-weekly-eq{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty-state{text-align:center;padding:20px 12px;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14.5px}
+
+/* Add task form */
+.add-form{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.add-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){
+  .add-grid{grid-template-columns:minmax(0,1.6fr) minmax(120px,1fr) minmax(90px,.7fr) minmax(112px,.9fr)}
+}
+.add-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.quick-adds{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.quick-adds span{font-size:12.5px;color:var(--muted);font-weight:600}
+.qbtn{appearance:none;border:1px dashed var(--line);background:transparent;color:var(--ink2);border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.qbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+
+/* Breakdown rows */
+.split-list{display:grid;gap:12px}
+.split-row{display:grid;gap:5px}
+.split-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.split-name{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.split-nums{font-variant-numeric:tabular-nums;font-weight:700}
+.split-nums span{font-weight:500;color:var(--muted);font-size:13px;margin-left:4px}
+.bar{height:10px;border-radius:999px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .2s ease}
+.bar i.core{background:var(--core)}
+.bar i.growth{background:var(--growth)}
+.bar i.admin{background:var(--admin)}
+.bar i.buffer{background:var(--buffer)}
+.bar i.open{background:var(--open-line)}
+
+/* Insight callout */
+.insight-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.insight{padding:11px 12px;border-radius:12px;background:var(--surface2);font-size:14px;color:var(--ink2);border-left:3px solid var(--accent)}
+.insight.warn{background:var(--warn-bg);color:var(--warn-ink);border-left-color:var(--warn)}
+.insight.over{background:var(--bad-bg);color:var(--bad-ink);border-left-color:var(--bad)}
+.insight b{color:inherit}
+
+/* Weekly rhythm preview */
+.rhythm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px}
+.r-day{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.r-day.off{opacity:.55;border-style:dashed}
+.r-day-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:13px;font-weight:700}
+.r-day-head span{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+.r-mini{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--surface);margin:8px 0 6px;border:1px solid var(--line)}
+.r-day-note{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* Related links */
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.rel-card{display:block;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);text-decoration:none;color:var(--ink);transition:border-color .15s}
+.rel-card:hover{border-color:var(--accent)}
+.rel-card b{display:block;font-size:15px;color:var(--accent)}
+.rel-card span{display:block;font-size:13.5px;color:var(--ink2);margin-top:3px}
+
+footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center;line-height:1.7}
+footer a{color:var(--accent);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;color:#162B40;font-size:12px}
+  .wrap{max-width:none;padding:0}
+  .head-tools,.presets,.add-form,.quick-adds,.actions-row,.related-section,.toast,.btn,details.custom-days{display:none!important}
+  .layout{display:block}
+  .sticky-col{position:static}
+  .card{box-shadow:none;break-inside:avoid;margin-bottom:12px;border:1px solid #bbb}
+  .task-name,.cat-select,.unit-select,.stepper input{border:0;background:transparent;padding:0;min-height:auto}
+  .task-row.paused{display:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<!-- seo --><link rel="canonical" href="https://thesystemizedlife.com/workweek/"><meta property="og:url" content="https://thesystemizedlife.com/workweek/"><meta property="og:image" content="https://thesystemizedlife.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="https://thesystemizedlife.com/og.png"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Workweek Planner for Freelancers · The Systemized Life","description":"Plan weekly capacity for client projects. Set aside time for recurring tasks, see remaining hours and adjust your workweek.","url":"https://thesystemizedlife.com/workweek/","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://thesystemizedlife.com/workweek/"},"publisher":{"@id":"https://thesystemizedlife.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The Systemized Life","item":"https://thesystemizedlife.com/"},{"@type":"ListItem","position":2,"name":"Workweek Planner for Freelancers","item":"https://thesystemizedlife.com/workweek/"}]}]}</script><!-- /seo -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to planner</a>
+
+<div class="wrap">
+  <header class="site-head">
+    <div class="brand">
+      <span class="eyebrow">The Systemized Life</span>
+      <h1>Workweek Planner</h1>
+      <p>Map your real weekly hours, recurring tasks, and spillover buffer to see what time is actually left.</p>
+    </div>
+    <div class="head-tools">
+      <a class="nav-pill" href="../">Home</a>
+      <a class="nav-pill" href="../focus/">Focus</a>
+      <a class="nav-pill" href="../shop/">Shop</a>
+      <button type="button" class="btn icon-btn" id="themeBtn" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <div class="card" style="margin-bottom:16px">
+        <p style="margin:0">This interactive Workweek Planner needs JavaScript enabled in your browser to calculate remaining hours and workload split. Everything runs locally on your device.</p>
+      </div>
+    </noscript>
+
+    <div class="presets" role="group" aria-label="Starter week templates">
+      <span>Starter week:</span>
+      <button type="button" class="chip" data-preset="solo" aria-pressed="false">Solo Maker (38 h)</button>
+      <button type="button" class="chip" data-preset="fourday" aria-pressed="false">4-Day Week (32 h)</button>
+      <button type="button" class="chip" data-preset="parttime" aria-pressed="false">Part-Time Solo (20 h)</button>
+    </div>
+
+    <div class="layout">
+      <!-- Left column: Inputs & Recurring Tasks -->
+      <div class="col">
+        <section class="card" aria-labelledby="h-avail">
+          <h2 id="h-avail">
+            <span>1 · Weekly availability</span>
+            <span class="section-meta" id="availSummary">38 h / week</span>
+          </h2>
+
+          <div class="field">
+            <label id="daysLabel">Active workdays</label>
+            <div class="day-grid" id="dayGrid" role="group" aria-labelledby="daysLabel"></div>
+          </div>
+
+          <div class="field">
+            <div class="top">
+              <label for="hoursPerDay">Default hours per active day</label>
+              <output id="hoursPerDayOut" for="hoursPerDay">7.5 h</output>
+            </div>
+            <input type="range" id="hoursPerDay" min="1" max="12" step="0.5" value="7.5">
+            <div class="hint">Changes all active days together, or fine-tune individual days below.</div>
+          </div>
+
+          <details class="custom-days" id="customDaysWrap">
+            <summary>Set different hours per day (e.g. shorter Friday)</summary>
+            <div class="custom-day-inputs" id="customDayInputs"></div>
+          </details>
+
+          <div class="field">
+            <div class="top">
+              <label for="bufferPct">Protected spillover buffer</label>
+              <output id="bufferOut" for="bufferPct">15% (5.7 h)</output>
+            </div>
+            <input type="range" id="bufferPct" min="0" max="30" step="5" value="15">
+            <div class="hint">Unscheduled margin for slow replies, fixes, and transitions so one surprise does not break the week.</div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-tasks">
+          <h2 id="h-tasks">
+            <span>2 · Recurring weekly tasks</span>
+            <span class="section-meta" id="tasksSummary">0 h across 0 active</span>
+          </h2>
+          <p class="small ink2" style="margin:-4px 0 12px">Add everything that comes back every week. Uncheck any item to test pausing or delegating it.</p>
+
+          <ul class="task-list" id="taskList" aria-label="Recurring tasks"></ul>
+          <div class="empty-state" id="emptyTasks" hidden>No recurring tasks yet. Add one below or pick a starter week above.</div>
+
+          <form class="add-form" id="addTaskForm" novalidate>
+            <h3>Add a recurring task</h3>
+            <div class="add-grid">
+              <div>
+                <label class="small ink2" for="newName" style="display:block;font-weight:600;margin-bottom:4px">Task name</label>
+                <input type="text" id="newName" maxlength="60" placeholder="e.g. Weekly newsletter" required>
+              </div>
+              <div>
+                <label class="small ink2" for="newCat" style="display:block;font-weight:600;margin-bottom:4px">Category</label>
+                <select id="newCat">
+                  <option value="core">Core work</option>
+                  <option value="growth">Growth</option>
+                  <option value="admin">Admin &amp; ops</option>
+                </select>
+              </div>
+              <div>
+                <label class="small ink2" for="newHours" style="display:block;font-weight:600;margin-bottom:4px">Hours</label>
+                <input type="number" id="newHours" min="0.5" max="80" step="0.5" value="2" inputmode="decimal" required>
+              </div>
+              <div>
+                <label class="small ink2" for="newUnit" style="display:block;font-weight:600;margin-bottom:4px">Cadence</label>
+                <select id="newUnit">
+                  <option value="week">Per week</option>
+                  <option value="day">Per workday</option>
+                </select>
+              </div>
+            </div>
+            <div class="add-actions">
+              <button type="submit" class="btn primary">+ Add recurring task</button>
+              <span class="small muted" id="formErr" role="status"></span>
+            </div>
+          </form>
+
+          <div class="quick-adds" aria-label="Quick add common tasks">
+            <span>Quick add:</span>
+            <button type="button" class="qbtn" data-qname="Client calls &amp; check-ins" data-qcat="core" data-qhours="2" data-qunit="week">+ Client calls (2 h)</button>
+            <button type="button" class="qbtn" data-qname="Newsletter &amp; writing" data-qcat="growth" data-qhours="2.5" data-qunit="week">+ Newsletter (2.5 h)</button>
+            <button type="button" class="qbtn" data-qname="Email &amp; messages" data-qcat="admin" data-qhours="0.5" data-qunit="day">+ Email (0.5 h/day)</button>
+            <button type="button" class="qbtn" data-qname="Bookkeeping &amp; invoices" data-qcat="admin" data-qhours="1" data-qunit="week">+ Bookkeeping (1 h)</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-rhythm">
+          <h2 id="h-rhythm">
+            <span>3 · Daily load preview</span>
+            <span class="section-meta" id="rhythmMeta">Proportional across active days</span>
+          </h2>
+          <p class="small ink2" style="margin:-4px 0 12px">How your recurring tasks and buffer spread across your active workdays, and what open time remains on each day.</p>
+          <div class="rhythm-grid" id="rhythmGrid"></div>
+        </section>
+      </div>
+
+      <!-- Right column: Sticky live summary & workload split -->
+      <div class="col sticky-col">
+        <section class="card hero" aria-labelledby="h-cap" aria-live="polite">
+          <div class="hero-top">
+            <span class="kicker" id="h-cap">Remaining open capacity</span>
+            <span class="status-badge ok" id="statusBadge">Balanced week</span>
+          </div>
+          <div class="big" id="remainBig">0 <small>h left</small></div>
+          <p class="hero-sub" id="remainSub">Room for focused projects, launches, or breathing room.</p>
+
+          <div class="stats">
+            <div class="stat"><b id="statAvail">0 h</b><span>available</span></div>
+            <div class="stat"><b id="statCommit">0 h</b><span id="statCommitPct">committed</span></div>
+            <div class="stat"><b id="statBlocks">0</b><span>2 h deep blocks</span></div>
+          </div>
+
+          <div class="stack-wrap">
+            <div class="stack-head">
+              <b>Workload split</b>
+              <span id="stackSummary">0% allocated</span>
+            </div>
+            <div class="stack-bar" id="stackBar" role="img" aria-label="Workload split bar"></div>
+            <div class="legend" id="stackLegend"></div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn primary" id="copyBtn">Copy summary</button>
+            <button type="button" class="btn" id="printBtn">Print 1-page plan</button>
+            <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-split">
+          <h2 id="h-split">
+            <span>Category breakdown</span>
+            <span class="section-meta" id="splitRatio">—</span>
+          </h2>
+          <div class="split-list" id="splitList"></div>
+        </section>
+
+        <section class="card" aria-labelledby="h-check">
+          <h2 id="h-check"><span>Weekly reality check</span></h2>
+          <ul class="insight-list" id="insightList"></ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="card related-section" aria-labelledby="h-more" style="margin-top:20px">
+      <h2 id="h-more"><span>More small systems</span></h2>
+      <div class="related">
+        <a class="rel-card" href="../focus/">
+          <b>Focus Leak Calculator →</b>
+          <span>Check how many hours interruptions quietly take out of your planned week.</span>
+        </a>
+        <a class="rel-card" href="../shop/">
+          <b>The Systemized Life Shop →</b>
+          <span>One-time planning apps and workbooks built to run locally on your devices.</span>
+        </a>
+        <a class="rel-card" href="../">
+          <b>All free tools &amp; guides →</b>
+          <span>Explore the rest of The Systemized Life toolbox on the home page.</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    One small system at a time.<br>
+    Your plan stays on this device. No accounts, no tracking, no network calls.<br>
+    <a href="../">Home</a> · <a href="../focus/">Focus Calculator</a> · <a href="../blog/">Blog</a> · <a href="../shop/">Shop</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "tsl-workweek-v1";
+  var DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  var CATS = {
+    core:   { label: "Core work",         short: "Core" },
+    growth: { label: "Growth & marketing", short: "Growth" },
+    admin:  { label: "Admin & ops",       short: "Admin" }
+  };
+
+  var PRESETS = {
+    solo: {
+      days: [8, 8, 8, 8, 6, 0, 0],
+      defaultDayHours: 8,
+      bufferPct: 15,
+      tasks: [
+        { id: "t1", name: "Client & core delivery",     cat: "core",   hours: 12,  unit: "week", active: true },
+        { id: "t2", name: "Product & system building",  cat: "core",   hours: 4,   unit: "week", active: true },
+        { id: "t3", name: "Marketing & publishing",     cat: "growth", hours: 4,   unit: "week", active: true },
+        { id: "t4", name: "Inbox & daily replies",      cat: "admin",  hours: 0.5, unit: "day",  active: true },
+        { id: "t5", name: "Weekly review & admin",      cat: "admin",  hours: 1.5, unit: "week", active: true }
+      ]
+    },
+    fourday: {
+      days: [8, 8, 8, 8, 0, 0, 0],
+      defaultDayHours: 8,
+      bufferPct: 15,
+      tasks: [
+        { id: "t1", name: "Core client & maker work",   cat: "core",   hours: 14,  unit: "week", active: true },
+        { id: "t2", name: "Content & outreach",         cat: "growth", hours: 3,   unit: "week", active: true },
+        { id: "t3", name: "Messages & quick replies",   cat: "admin",  hours: 0.5, unit: "day",  active: true },
+        { id: "t4", name: "Bookkeeping & planning",     cat: "admin",  hours: 1,   unit: "week", active: true }
+      ]
+    },
+    parttime: {
+      days: [4, 4, 4, 4, 4, 0, 0],
+      defaultDayHours: 4,
+      bufferPct: 10,
+      tasks: [
+        { id: "t1", name: "Core creation & delivery",   cat: "core",   hours: 8,   unit: "week", active: true },
+        { id: "t2", name: "Audience & outreach",        cat: "growth", hours: 2.5, unit: "week", active: true },
+        { id: "t3", name: "Admin, email & setup",       cat: "admin",  hours: 2,   unit: "week", active: true }
+      ]
+    }
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = null;
+
+  function clone(obj){ return JSON.parse(JSON.stringify(obj)); }
+  function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+  function round1(n){ return Math.round(n * 10) / 10; }
+  function fmtH(n){
+    var r = round1(n);
+    return (Math.abs(r - Math.round(r)) < 0.01 ? String(Math.round(r)) : r.toFixed(1)) + " h";
+  }
+  function fmtPct(part, total){
+    if (total <= 0) return "0%";
+    return Math.round((part / total) * 100) + "%";
+  }
+  function nextId(){ return "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function defaultState(){
+    var s = clone(PRESETS.solo);
+    s.preset = "solo";
+    return s;
+  }
+
+  function sanitizeState(raw){
+    var def = defaultState();
+    if (!raw || typeof raw !== "object") return def;
+    var days = Array.isArray(raw.days) && raw.days.length === 7
+      ? raw.days.map(function(v){ var n = parseFloat(v); return isFinite(n) ? clamp(round1(n), 0, 16) : 0; })
+      : def.days;
+    var defDay = parseFloat(raw.defaultDayHours);
+    if (!isFinite(defDay) || defDay < 1 || defDay > 12) defDay = 7.5;
+    var buf = parseFloat(raw.bufferPct);
+    if (!isFinite(buf)) buf = 15;
+    buf = clamp(Math.round(buf / 5) * 5, 0, 30);
+    var tasks = Array.isArray(raw.tasks)
+      ? raw.tasks.filter(function(t){ return t && typeof t === "object"; }).map(function(t){
+          var cat = CATS[t.cat] ? t.cat : "core";
+          var unit = t.unit === "day" ? "day" : "week";
+          var hrs = parseFloat(t.hours);
+          hrs = isFinite(hrs) ? clamp(round1(hrs), 0, 80) : 1;
+          return {
+            id: typeof t.id === "string" && t.id ? t.id : nextId(),
+            name: String(t.name || "Untitled task").slice(0, 60),
+            cat: cat,
+            hours: hrs,
+            unit: unit,
+            active: t.active !== false
+          };
+        })
+      : def.tasks;
+    return {
+      preset: typeof raw.preset === "string" ? raw.preset : "",
+      days: days,
+      defaultDayHours: clamp(round1(defDay), 1, 12),
+      bufferPct: buf,
+      tasks: tasks
+    };
+  }
+
+  var state = defaultState();
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved) state = sanitizeState(JSON.parse(saved));
+  } catch(e){}
+  try {
+    var savedTheme = localStorage.getItem(KEY + "-theme");
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  } catch(e){}
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){}
+  }
+
+  function toast(msg){
+    var el = $("toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 2200);
+  }
+
+  function activeDayCount(){
+    var c = 0;
+    for (var i = 0; i < 7; i++) if (state.days[i] > 0) c++;
+    return c;
+  }
+
+  function taskWeeklyHours(t){
+    if (!t.active) return 0;
+    return t.unit === "day" ? round1(t.hours * activeDayCount()) : round1(t.hours);
+  }
+
+  function compute(){
+    var avail = 0, activeDays = 0;
+    for (var i = 0; i < 7; i++){
+      avail += state.days[i];
+      if (state.days[i] > 0) activeDays++;
+    }
+    avail = round1(avail);
+    var buffer = round1(avail * (state.bufferPct / 100));
+    var byCat = { core: 0, growth: 0, admin: 0 };
+    var activeTasks = 0;
+    state.tasks.forEach(function(t){
+      if (!t.active) return;
+      activeTasks++;
+      var w = taskWeeklyHours(t);
+      byCat[t.cat] = round1(byCat[t.cat] + w);
+    });
+    var taskTotal = round1(byCat.core + byCat.growth + byCat.admin);
+    var committed = round1(taskTotal + buffer);
+    var remaining = round1(avail - committed);
+    var over = remaining < 0 ? round1(-remaining) : 0;
+    var open = remaining > 0 ? remaining : 0;
+    var blocks = Math.floor(open / 2);
+    var status = over > 0 ? "over" : (avail === 0 || open < Math.max(2, avail * 0.1) ? "tight" : "ok");
+    return {
+      avail: avail,
+      activeDays: activeDays,
+      buffer: buffer,
+      byCat: byCat,
+      taskTotal: taskTotal,
+      activeTasks: activeTasks,
+      committed: committed,
+      remaining: remaining,
+      over: over,
+      open: open,
+      blocks: blocks,
+      status: status
+    };
+  }
+
+  // Build static day controls once, then update values
+  var dayGrid = $("dayGrid");
+  var customDayInputs = $("customDayInputs");
+  var dayButtons = [];
+  var dayInputs = [];
+
+  DAYS.forEach(function(name, idx){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "day-btn";
+    btn.innerHTML = "<span>" + name + "</span><small></small>";
+    btn.addEventListener("click", function(){
+      state.preset = "";
+      if (state.days[idx] > 0) {
+        state.days[idx] = 0;
+      } else {
+        state.days[idx] = state.defaultDayHours;
+      }
+      save();
+      render();
+    });
+    dayGrid.appendChild(btn);
+    dayButtons.push(btn);
+
+    var wrap = document.createElement("div");
+    var lbl = document.createElement("label");
+    lbl.setAttribute("for", "day-h-" + idx);
+    lbl.textContent = name + " (h)";
+    var inp = document.createElement("input");
+    inp.type = "number";
+    inp.id = "day-h-" + idx;
+    inp.min = "0";
+    inp.max = "16";
+    inp.step = "0.5";
+    inp.inputMode = "decimal";
+    inp.addEventListener("input", function(){
+      var v = parseFloat(inp.value);
+      state.preset = "";
+      state.days[idx] = isFinite(v) ? clamp(round1(v), 0, 16) : 0;
+      save();
+      render(true);
+    });
+    wrap.appendChild(lbl);
+    wrap.appendChild(inp);
+    customDayInputs.appendChild(wrap);
+    dayInputs.push(inp);
+  });
+
+  $("hoursPerDay").addEventListener("input", function(){
+    var v = clamp(round1(parseFloat(this.value) || 1), 1, 12);
+    state.defaultDayHours = v;
+    state.preset = "";
+    var anyActive = activeDayCount() > 0;
+    for (var i = 0; i < 7; i++){
+      if (state.days[i] > 0 || (!anyActive && i < 5)) state.days[i] = v;
+    }
+    save();
+    render();
+  });
+
+  $("bufferPct").addEventListener("input", function(){
+    state.bufferPct = clamp(parseInt(this.value, 10) || 0, 0, 30);
+    state.preset = "";
+    save();
+    render();
+  });
+
+  // Preset buttons
+  var presetBtns = document.querySelectorAll("[data-preset]");
+  presetBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-preset");
+      if (!PRESETS[key]) return;
+      state = clone(PRESETS[key]);
+      state.preset = key;
+      save();
+      render();
+      toast("Loaded " + btn.textContent);
+    });
+  });
+
+  // Add task form
+  $("addTaskForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nameEl = $("newName"), hoursEl = $("newHours"), errEl = $("formErr");
+    var name = nameEl.value.trim();
+    var hours = parseFloat(hoursEl.value);
+    if (!name) {
+      errEl.textContent = "Enter a short name for the task.";
+      nameEl.focus();
+      return;
+    }
+    if (!isFinite(hours) || hours <= 0 || hours > 80) {
+      errEl.textContent = "Enter hours between 0.5 and 80.";
+      hoursEl.focus();
+      return;
+    }
+    errEl.textContent = "";
+    state.preset = "";
+    state.tasks.push({
+      id: nextId(),
+      name: name.slice(0, 60),
+      cat: $("newCat").value,
+      hours: clamp(round1(hours), 0.5, 80),
+      unit: $("newUnit").value === "day" ? "day" : "week",
+      active: true
+    });
+    nameEl.value = "";
+    hoursEl.value = "2";
+    save();
+    render();
+    toast("Added \"" + name + "\"");
+    nameEl.focus();
+  });
+
+  // Quick add chips
+  document.querySelectorAll(".qbtn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      state.preset = "";
+      var name = btn.getAttribute("data-qname");
+      state.tasks.push({
+        id: nextId(),
+        name: name,
+        cat: btn.getAttribute("data-qcat"),
+        hours: parseFloat(btn.getAttribute("data-qhours")) || 1,
+        unit: btn.getAttribute("data-qunit") || "week",
+        active: true
+      });
+      save();
+      render();
+      toast("Added \"" + name + "\"");
+    });
+  });
+
+  function renderTasks(){
+    var list = $("taskList");
+    var empty = $("emptyTasks");
+    list.innerHTML = "";
+    empty.hidden = state.tasks.length > 0;
+    var daysCount = activeDayCount();
+
+    state.tasks.forEach(function(task){
+      var li = document.createElement("li");
+      li.className = "task-row" + (task.active ? "" : " paused");
+
+      // Top line: checkbox + editable name + delete button
+      var main = document.createElement("div");
+      main.className = "task-main";
+
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.className = "task-check";
+      cb.checked = task.active;
+      cb.setAttribute("aria-label", "Include " + task.name + " in weekly total");
+      cb.addEventListener("change", function(){
+        task.active = cb.checked;
+        state.preset = "";
+        save();
+        render();
+      });
+
+      var nameWrap = document.createElement("div");
+      nameWrap.className = "task-title-wrap";
+      var nameInp = document.createElement("input");
+      nameInp.type = "text";
+      nameInp.className = "task-name";
+      nameInp.maxLength = 60;
+      nameInp.value = task.name;
+      nameInp.setAttribute("aria-label", "Task name");
+      nameInp.addEventListener("change", function(){
+        var v = nameInp.value.trim();
+        task.name = v || "Untitled task";
+        nameInp.value = task.name;
+        state.preset = "";
+        save();
+        renderSummaryOnly();
+      });
+      nameWrap.appendChild(nameInp);
+
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn icon-btn danger";
+      del.setAttribute("aria-label", "Remove " + task.name);
+      del.title = "Remove task";
+      del.textContent = "×";
+      del.addEventListener("click", function(){
+        state.tasks = state.tasks.filter(function(x){ return x.id !== task.id; });
+        state.preset = "";
+        save();
+        render();
+        toast("Removed \"" + task.name + "\"");
+      });
+
+      main.appendChild(cb);
+      main.appendChild(nameWrap);
+      main.appendChild(del);
+
+      // Controls line: category + cadence + hours stepper
+      var ctrls = document.createElement("div");
+      ctrls.className = "task-controls";
+
+      var meta = document.createElement("div");
+      meta.className = "task-meta";
+
+      var catSel = document.createElement("select");
+      catSel.className = "cat-select " + task.cat;
+      catSel.setAttribute("aria-label", "Category for " + task.name);
+      ["core", "growth", "admin"].forEach(function(k){
+        var o = document.createElement("option");
+        o.value = k;
+        o.textContent = CATS[k].short;
+        if (task.cat === k) o.selected = true;
+        catSel.appendChild(o);
+      });
+      catSel.addEventListener("change", function(){
+        task.cat = catSel.value;
+        catSel.className = "cat-select " + task.cat;
+        state.preset = "";
+        save();
+        renderSummaryOnly();
+      });
+
+      var unitSel = document.createElement("select");
+      unitSel.className = "unit-select";
+      unitSel.setAttribute("aria-label", "Cadence for " + task.name);
+      var oW = document.createElement("option"); oW.value = "week"; oW.textContent = "/ week";
+      var oD = document.createElement("option"); oD.value = "day";  oD.textContent = "/ workday";
+      if (task.unit === "day") oD.selected = true; else oW.selected = true;
+      unitSel.appendChild(oW);
+      unitSel.appendChild(oD);
+      unitSel.addEventListener("change", function(){
+        task.unit = unitSel.value === "day" ? "day" : "week";
+        state.preset = "";
+        save();
+        render();
+      });
+
+      meta.appendChild(catSel);
+      meta.appendChild(unitSel);
+
+      if (task.unit === "day") {
+        var eq = document.createElement("span");
+        eq.className = "task-weekly-eq";
+        eq.textContent = "= " + fmtH(task.hours * daysCount) + "/wk";
+        meta.appendChild(eq);
+      }
+
+      var stepper = document.createElement("div");
+      stepper.className = "stepper";
+
+      var minus = document.createElement("button");
+      minus.type = "button";
+      minus.className = "btn";
+      minus.setAttribute("aria-label", "Decrease hours for " + task.name);
+      minus.textContent = "−";
+
+      var hInp = document.createElement("input");
+      hInp.type = "number";
+      hInp.min = "0";
+      hInp.max = "80";
+      hInp.step = "0.5";
+      hInp.inputMode = "decimal";
+      hInp.value = task.hours;
+      hInp.setAttribute("aria-label", "Hours for " + task.name);
+
+      var plus = document.createElement("button");
+      plus.type = "button";
+      plus.className = "btn";
+      plus.setAttribute("aria-label", "Increase hours for " + task.name);
+      plus.textContent = "+";
+
+      function updateHours(val){
+        task.hours = clamp(round1(val), 0, 80);
+        hInp.value = task.hours;
+        state.preset = "";
+        save();
+        if (task.unit === "day") {
+          var eqEl = meta.querySelector(".task-weekly-eq");
+          if (eqEl) eqEl.textContent = "= " + fmtH(task.hours * activeDayCount()) + "/wk";
+        }
+        renderSummaryOnly();
+      }
+      minus.addEventListener("click", function(){ updateHours(task.hours - 0.5); });
+      plus.addEventListener("click", function(){ updateHours(task.hours + 0.5); });
+      hInp.addEventListener("input", function(){
+        var v = parseFloat(hInp.value);
+        if (isFinite(v)) {
+          task.hours = clamp(round1(v), 0, 80);
+          state.preset = "";
+          save();
+          if (task.unit === "day") {
+            var eqEl = meta.querySelector(".task-weekly-eq");
+            if (eqEl) eqEl.textContent = "= " + fmtH(task.hours * activeDayCount()) + "/wk";
+          }
+          renderSummaryOnly();
+        }
+      });
+
+      stepper.appendChild(minus);
+      stepper.appendChild(hInp);
+      stepper.appendChild(plus);
+
+      ctrls.appendChild(meta);
+      ctrls.appendChild(stepper);
+
+      li.appendChild(main);
+      li.appendChild(ctrls);
+      list.appendChild(li);
+    });
+  }
+
+  function renderSummaryOnly(){
+    var c = compute();
+
+    // Header summaries
+    $("availSummary").textContent = fmtH(c.avail) + " · " + c.activeDays + (c.activeDays === 1 ? " day" : " days");
+    $("hoursPerDay").value = state.defaultDayHours;
+    $("hoursPerDayOut").textContent = fmtH(state.defaultDayHours);
+    $("bufferPct").value = state.bufferPct;
+    $("bufferOut").textContent = state.bufferPct + "% (" + fmtH(c.buffer) + ")";
+    $("tasksSummary").textContent = fmtH(c.taskTotal) + " across " + c.activeTasks + " active";
+
+    // Presets pressed state
+    presetBtns.forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-preset") === state.preset ? "true" : "false");
+    });
+
+    // Hero card
+    var badge = $("statusBadge");
+    var big = $("remainBig");
+    var sub = $("remainSub");
+    badge.className = "status-badge " + c.status;
+    big.className = "big" + (c.status === "over" ? " over" : "");
+
+    if (c.avail === 0) {
+      badge.textContent = "No days active";
+      big.innerHTML = "0 <small>h available</small>";
+      sub.textContent = "Turn on at least one workday to plan your week.";
+    } else if (c.status === "over") {
+      badge.textContent = "Overbooked";
+      big.innerHTML = "−" + fmtH(c.over).replace(" h", "") + " <small>h over capacity</small>";
+      sub.textContent = "Your recurring tasks and buffer exceed available hours. Trim or pause " + fmtH(c.over) + " to fit your week.";
+    } else if (c.status === "tight") {
+      badge.textContent = "Tight week";
+      big.innerHTML = fmtH(c.open).replace(" h", "") + " <small>h left</small>";
+      sub.textContent = "Almost all hours are spoken for. One extra request will push work into overtime.";
+    } else {
+      badge.textContent = "Balanced week";
+      big.innerHTML = fmtH(c.open).replace(" h", "") + " <small>h left</small>";
+      sub.textContent = c.blocks > 0
+        ? "Room for " + c.blocks + " focused 2-hour deep-work " + (c.blocks === 1 ? "block" : "blocks") + " this week."
+        : "Your recurring commitments fit inside your week with margin intact.";
+    }
+
+    $("statAvail").textContent = fmtH(c.avail);
+    $("statCommit").textContent = fmtH(c.committed);
+    $("statCommitPct").textContent = c.avail > 0 ? fmtPct(c.committed, c.avail) + " committed" : "committed";
+    $("statBlocks").textContent = String(c.blocks);
+
+    // Stacked capacity bar
+    var denom = Math.max(c.avail, c.committed, 0.1);
+    var segments = [
+      { cls: "core",   label: "Core",   hours: c.byCat.core },
+      { cls: "growth", label: "Growth", hours: c.byCat.growth },
+      { cls: "admin",  label: "Admin",  hours: c.byCat.admin },
+      { cls: "buffer", label: "Buffer", hours: c.buffer }
+    ];
+    if (c.open > 0) segments.push({ cls: "open", label: "Open", hours: c.open });
+
+    var bar = $("stackBar");
+    bar.className = "stack-bar" + (c.over > 0 ? " over" : "");
+    bar.innerHTML = "";
+    segments.forEach(function(s){
+      if (s.hours <= 0) return;
+      var el = document.createElement("span");
+      el.className = "seg " + s.cls;
+      el.style.width = ((s.hours / denom) * 100).toFixed(2) + "%";
+      el.title = s.label + ": " + fmtH(s.hours);
+      bar.appendChild(el);
+    });
+    bar.setAttribute(
+      "aria-label",
+      "Workload split: Core " + fmtH(c.byCat.core) + ", Growth " + fmtH(c.byCat.growth) +
+      ", Admin " + fmtH(c.byCat.admin) + ", Buffer " + fmtH(c.buffer) +
+      (c.over > 0 ? ", Overbooked by " + fmtH(c.over) : ", Open " + fmtH(c.open))
+    );
+    $("stackSummary").textContent = c.avail > 0 ? fmtPct(c.committed, c.avail) + " of " + fmtH(c.avail) : "0 h";
+
+    var leg = $("stackLegend");
+    leg.innerHTML = "";
+    var legRows = [
+      { cls: "core",   label: "Core",   hours: c.byCat.core },
+      { cls: "growth", label: "Growth", hours: c.byCat.growth },
+      { cls: "admin",  label: "Admin",  hours: c.byCat.admin },
+      { cls: "buffer", label: "Buffer", hours: c.buffer },
+      c.over > 0
+        ? { cls: "over", label: "Overbooked", hours: c.over }
+        : { cls: "open", label: "Open",       hours: c.open }
+    ];
+    legRows.forEach(function(r){
+      var item = document.createElement("div");
+      item.className = "leg-item";
+      item.innerHTML =
+        '<span class="leg-label"><i class="dot ' + r.cls + '" aria-hidden="true"></i>' + r.label + '</span>' +
+        '<span class="leg-val">' + fmtH(r.hours) + '</span>';
+      leg.appendChild(item);
+    });
+
+    // Category breakdown
+    var coreShare = c.avail > 0 ? Math.round((c.byCat.core / c.avail) * 100) : 0;
+    var nonCoreShare = c.avail > 0 ? Math.round(((c.byCat.growth + c.byCat.admin) / c.avail) * 100) : 0;
+    $("splitRatio").textContent = c.avail > 0 ? "Core " + coreShare + "% · Ops/Growth " + nonCoreShare + "%" : "—";
+
+    var splitList = $("splitList");
+    splitList.innerHTML = "";
+    var rows = [
+      { cls: "core",   name: "Core work",          hours: c.byCat.core },
+      { cls: "growth", name: "Growth & marketing", hours: c.byCat.growth },
+      { cls: "admin",  name: "Admin & ops",        hours: c.byCat.admin },
+      { cls: "buffer", name: "Protected buffer",   hours: c.buffer },
+      { cls: "open",   name: "Open capacity",      hours: c.open }
+    ];
+    rows.forEach(function(r){
+      var pctNum = c.avail > 0 ? clamp((r.hours / c.avail) * 100, 0, 100) : 0;
+      var row = document.createElement("div");
+      row.className = "split-row";
+      row.innerHTML =
+        '<div class="split-top">' +
+          '<span class="split-name"><i class="dot ' + r.cls + '" aria-hidden="true"></i>' + r.name + '</span>' +
+          '<span class="split-nums">' + fmtH(r.hours) + ' <span>' + fmtPct(r.hours, c.avail) + '</span></span>' +
+        '</div>' +
+        '<div class="bar"><i class="' + r.cls + '" style="width:' + pctNum.toFixed(1) + '%"></i></div>';
+      splitList.appendChild(row);
+    });
+
+    // Reality check insights
+    var ins = [];
+    if (c.avail === 0) {
+      ins.push({ tone: "warn", html: "<b>Select at least one workday</b> above to calculate your weekly capacity." });
+    } else {
+      if (c.over > 0) {
+        var biggestNonCore = state.tasks
+          .filter(function(t){ return t.active && t.cat !== "core"; })
+          .sort(function(a, b){ return taskWeeklyHours(b) - taskWeeklyHours(a); })[0];
+        var hint = biggestNonCore
+          ? " Largest non-core commitment: <b>" + escapeHtml(biggestNonCore.name) + "</b> (" + fmtH(taskWeeklyHours(biggestNonCore)) + ")."
+          : "";
+        ins.push({ tone: "over", html: "<b>Over capacity by " + fmtH(c.over) + ".</b> Uncheck a recurring task, shrink its hours, or reduce scope before Monday starts." + hint });
+      } else {
+        ins.push({ tone: "ok", html: "<b>" + fmtH(c.open) + " open for project work</b> (" + fmtPct(c.open, c.avail) + " of your week) after recurring tasks and your " + state.bufferPct + "% buffer." });
+      }
+
+      if (c.avail > 0 && (c.byCat.admin / c.avail) >= 0.25) {
+        ins.push({ tone: "warn", html: "<b>Admin &amp; ops takes " + fmtPct(c.byCat.admin, c.avail) + " of your week</b> (" + fmtH(c.byCat.admin) + "). Batching replies into two daily windows or automating one routine task usually frees the fastest hours." });
+      }
+      if (c.avail > 0 && c.byCat.growth === 0) {
+        ins.push({ tone: "warn", html: "<b>No recurring Growth time scheduled.</b> Even 2 hours a week protects publishing and outreach when core work gets busy." });
+      }
+      if (state.bufferPct === 0) {
+        ins.push({ tone: "warn", html: "<b>Buffer is set to 0%.</b> A 10–15% margin absorbs slow replies and unplanned fixes without spilling into evenings." });
+      }
+      if (c.activeDays > 0 && (c.avail / c.activeDays) > 9) {
+        ins.push({ tone: "warn", html: "<b>Average workday is " + fmtH(c.avail / c.activeDays) + ".</b> Long planned days leave little energy for deep creative work; test whether shorter days stay more consistent." });
+      }
+    }
+
+    var insEl = $("insightList");
+    insEl.innerHTML = "";
+    ins.forEach(function(item){
+      var li = document.createElement("li");
+      li.className = "insight" + (item.tone === "ok" ? "" : " " + item.tone);
+      li.innerHTML = item.html;
+      insEl.appendChild(li);
+    });
+
+    // Daily load preview
+    var rGrid = $("rhythmGrid");
+    rGrid.innerHTML = "";
+    $("rhythmMeta").textContent = c.activeDays > 0
+      ? "Avg " + fmtH(c.avail / c.activeDays) + " / active day"
+      : "No active days";
+
+    DAYS.forEach(function(name, idx){
+      var dayH = state.days[idx];
+      var card = document.createElement("div");
+      card.className = "r-day" + (dayH <= 0 ? " off" : "");
+      if (dayH <= 0) {
+        card.innerHTML = '<div class="r-day-head"><b>' + name + '</b><span>Off</span></div><div class="r-day-note" style="margin-top:8px">Rest / recharge</div>';
+        rGrid.appendChild(card);
+        return;
+      }
+      var share = c.avail > 0 ? dayH / c.avail : 0;
+      var dCore = round1(c.byCat.core * share);
+      var dGrowth = round1(c.byCat.growth * share);
+      var dAdmin = round1(c.byCat.admin * share);
+      var dBuf = round1(c.buffer * share);
+      var dOpen = round1(Math.max(0, dayH - (dCore + dGrowth + dAdmin + dBuf)));
+      var dOver = round1(Math.max(0, (dCore + dGrowth + dAdmin + dBuf) - dayH));
+      var dDenom = Math.max(dayH, dCore + dGrowth + dAdmin + dBuf, 0.1);
+
+      var segHtml = "";
+      [
+        ["core", dCore],
+        ["growth", dGrowth],
+        ["admin", dAdmin],
+        ["buffer", dBuf],
+        ["open", dOpen]
+      ].forEach(function(pair){
+        if (pair[1] > 0) segHtml += '<span class="seg ' + pair[0] + '" style="width:' + ((pair[1] / dDenom) * 100).toFixed(1) + '%"></span>';
+      });
+
+      card.innerHTML =
+        '<div class="r-day-head"><b>' + name + '</b><span>' + fmtH(dayH) + '</span></div>' +
+        '<div class="r-mini" aria-hidden="true">' + segHtml + '</div>' +
+        '<div class="r-day-note">' + (dOver > 0 ? "Over +" + fmtH(dOver) : fmtH(dOpen) + " open") + '</div>';
+      rGrid.appendChild(card);
+    });
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+
+  function renderDays(skipCustomInputSync){
+    DAYS.forEach(function(name, idx){
+      var h = state.days[idx];
+      var on = h > 0;
+      var btn = dayButtons[idx];
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", name + ": " + (on ? fmtH(h) + " active" : "day off"));
+      btn.querySelector("small").textContent = on ? fmtH(h).replace(" h", "h") : "Off";
+      if (!skipCustomInputSync) {
+        dayInputs[idx].value = h;
+      }
+    });
+  }
+
+  function render(skipCustomInputSync){
+    renderDays(skipCustomInputSync);
+    renderTasks();
+    renderSummaryOnly();
+  }
+
+  // Actions
+  $("copyBtn").addEventListener("click", function(){
+    var c = compute();
+    var activeDayList = DAYS.filter(function(_, i){ return state.days[i] > 0; })
+      .map(function(d, _, __){ return d; });
+    var dayDetail = DAYS.map(function(d, i){ return state.days[i] > 0 ? d + " " + fmtH(state.days[i]) : null; }).filter(Boolean).join(", ");
+    var lines = [
+      "Workweek Plan · The Systemized Life",
+      "Available: " + fmtH(c.avail) + " (" + (dayDetail || "No active days") + ")",
+      "Committed: " + fmtH(c.committed) + " (" + fmtPct(c.committed, c.avail) + ")",
+      c.over > 0
+        ? "Status: Overbooked by " + fmtH(c.over)
+        : "Remaining open capacity: " + fmtH(c.open) + " (" + c.blocks + " two-hour deep blocks)",
+      "",
+      "Workload split:",
+      "- Core work: " + fmtH(c.byCat.core) + " (" + fmtPct(c.byCat.core, c.avail) + ")",
+      "- Growth & marketing: " + fmtH(c.byCat.growth) + " (" + fmtPct(c.byCat.growth, c.avail) + ")",
+      "- Admin & ops: " + fmtH(c.byCat.admin) + " (" + fmtPct(c.byCat.admin, c.avail) + ")",
+      "- Protected buffer (" + state.bufferPct + "%): " + fmtH(c.buffer),
+      "",
+      "Active recurring tasks:"
+    ];
+    var activeList = state.tasks.filter(function(t){ return t.active; });
+    if (activeList.length) {
+      activeList.forEach(function(t){
+        lines.push("- " + t.name + " [" + CATS[t.cat].short + "]: " + fmtH(taskWeeklyHours(t)) + "/wk");
+      });
+    } else {
+      lines.push("- None");
+    }
+    lines.push("", "Planned at https://thesystemizedlife.com/workweek/");
+    var txt = lines.join("\n");
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(
+        function(){ toast("Weekly plan copied to clipboard"); },
+        function(){ window.prompt("Copy your weekly plan:", txt); }
+      );
+    } else {
+      window.prompt("Copy your weekly plan:", txt);
+    }
+  });
+
+  $("printBtn").addEventListener("click", function(){
+    window.print();
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    state = defaultState();
+    save();
+    render();
+    toast("Reset to Solo Maker starter week");
+  });
+
+  $("themeBtn").addEventListener("click", function(){
+    var root = document.documentElement;
+    var cur = root.getAttribute("data-theme");
+    var isDark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = isDark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY + "-theme", next); } catch(e){}
+    toast(next === "dark" ? "Dark theme enabled" : "Light theme enabled");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
